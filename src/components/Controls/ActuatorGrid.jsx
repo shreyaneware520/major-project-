@@ -221,7 +221,9 @@ const ActuatorCard = ({ actuator, onToggle, onValueChange, onModeToggle }) => {
 const ActuatorGrid = ({ actuators, onToggle, onValueChange, onModeToggle }) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {actuators.map((act) => (
+      {actuators
+        .filter((act) => act.id !== 'act-2' && act.id !== 'act-3')
+        .map((act) => (
         <ActuatorCard
           key={act.id}
           actuator={act}

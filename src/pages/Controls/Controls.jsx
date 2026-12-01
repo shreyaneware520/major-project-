@@ -16,6 +16,9 @@ const Controls = () => {
   const [actuators, setActuators] = useState(INITIAL_ACTUATORS);
   const [rules, setRules] = useState(INITIAL_RULES);
   const [logs, setLogs] = useState(INITIAL_OVERRIDE_LOGS);
+  const visibleActuators = actuators.filter(
+    act => !['act-4', 'act-5', 'act-6'].includes(act.id)
+  );
 
   // Actuator Toggle
   const handleActuatorToggle = (id) => {
@@ -109,23 +112,13 @@ const Controls = () => {
           <div className="space-y-4">
             <h3 className="text-base font-bold text-white tracking-wide">Actuator Swarm</h3>
             <ActuatorGrid
-              actuators={actuators}
+              actuators={visibleActuators}
               onToggle={handleActuatorToggle}
               onValueChange={handleActuatorValueChange}
               onModeToggle={handleActuatorModeToggle}
             />
           </div>
 
-          {/* Auto-regulation automation rules & command logs */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <AutoRegulationRules
-              rules={rules}
-              onRuleToggle={handleRuleToggle}
-              onAddRule={handleAddRule}
-              onDeleteRule={handleDeleteRule}
-            />
-            <OverrideLogs logs={logs} />
-          </div>
     </main>
   );
 };
